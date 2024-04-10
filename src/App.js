@@ -1,46 +1,76 @@
 import React, { useState } from 'react';
 //import axios from 'axios';
+import { Route, Routes } from "react-router-dom"
 import Navbar from './pages/NavBar';
 import Home from './pages/Home';
+import Dashboard from './board/dashboard';
+import Rightboard from './board/rightboard';
 import Project from './pages/Project';
 import Profile from './pages/Profile';
 import About from './pages/About';
-import {Route, Routes} from "react-router-dom"
+
 
 function App() {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [openDashboard, setDashboard] = useState(true);
+    const [openRightboard, setRightBoard] = useState(true);
+    const [currentDay, setCurrentDay] = useState(new Date()); // State for current dayc
 
-    const toggleSidebar = () => {
-        setSidebarOpen(!sidebarOpen);
+    const toggleDashboard = () => {
+        setDashboard(!openDashboard);
     };
+
+    const toggleRightboard = () => {
+        setRightBoard(!openRightboard);
+    };
+
+    const months = ['January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'];
+
+    const changeCurrentDay = (day) => {
+        setCurrentDay(new Date(day.year, day.month, day.number));
+    };
+
     return (
         <>
-        {/* Render the Navbar component and pass toggleSidebar function as prop */}
-            <Navbar toggleSidebar={toggleSidebar} />
+            <Navbar
+                toggleDashboard={toggleDashboard}
+                months={months}
+                currentDay={currentDay}
+                changeCurrentDay={changeCurrentDay}
+            />
             <div className='container'>
-                <Routes>
-                    <Route path="/" element={<Home sidebarOpen={sidebarOpen} />} />
-                    <Route path="/project" element={<Project sidebarOpen={sidebarOpen}/>} />
-                    <Route path="/profile" element={<Profile sidebarOpen={sidebarOpen}/>} />
-                    <Route path="/about" element={<About sidebarOpen={sidebarOpen}/>} />
-                </Routes>
+                {/* Conditionally render the dashboard based on dashboardVisible state */}
+                <section className={openDashboard ? "dashboard" : "dashboard active"} id="dashboard">
+                    <Dashboard />
+                </section>
+                <main className="main" id="main">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/project" element={<Project />} />
+                        <Route path="/profile" element={<Profile />} />
+                    </Routes>
+                </main>
+                <section className={openRightboard ? "rightboard" : "rightboard active"} id="rightboard">
+                    <Rightboard toggleRightboard={toggleRightboard} />
+                </section>
             </div>
         </>
     )
 
 
-  //const apicall = () => {
-  //axios.get('http://localhost:5000').then(() => {
-  //console.log("test!.")
-  //})
-  //}
-  //return (
-  //<div className="App">
-  //<header className="App-header">
-  //<button onClick={apicall}> click me </button>
-  //</header>
-  //</div>
-  //);
+    //const apicall = () => {
+    //axios.get('http://localhost:5000').then(() => {
+    //console.log("test!.")
+    //})
+    //}
+    //return (
+    //<div className="App">
+    //<header className="App-header">
+    //<button onClick={apicall}> click me </button>
+    //</header>
+    //</div>
+    //);
 }
 
 export default App;

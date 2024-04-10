@@ -39,6 +39,11 @@ function CalendarDays(props) {
 
     return (
         <tbody>
+            <tr className="table-header">
+                {props.weekdays.map((weekday, index) => (
+                    <th key={index} className="weekday"><p>{weekday}</p></th>
+                ))}
+            </tr>
             {
                 weeks.map((week, weekIndex) => (
                     <tr key={weekIndex} className="table-content">
@@ -75,25 +80,10 @@ export default class Calendar extends Component {
     render() {
         return (
             <div className="calendar">
-                <div className="calendar-header">
-                    <h2>{this.months[this.state.currentDay.getMonth()]} {this.state.currentDay.getFullYear()}</h2>
-                </div>
-                <div className="calendar-body">
-                    <table className="calendar-table">
-                        <thead>
-                            <tr className="table-header">
-                                {
-                                    this.weekdays.map((weekday, index) => {
-                                        return <th key={index} className="weekday"><p>{weekday}</p></th>
-                                    })
-                                }
-                            </tr>
-                        </thead>
-                        <CalendarDays day={this.state.currentDay} changeCurrentDay={this.changeCurrentDay} />
-                    </table>
-                </div>
+                <table className="calendar-table">
+                    <CalendarDays weekdays={this.weekdays} day={this.state.currentDay} changeCurrentDay={this.changeCurrentDay} />
+                </table>
             </div>
         )
     }
 }
-

@@ -1,21 +1,9 @@
-import React from "react";
-import "../style/sidebar.css"; // Import your CSS file for styling
-
-export default function Profile({ sidebarOpen }) {
+export default function profile() {
     return (
-        <div className="container">
-            {/* Sidebar */}
-            <div className={`sidenav ${sidebarOpen ? 'open' : ''}`}>
-                {/* Sidebar content for Profile page */}
-                <div className="contentContainer">
-                    <h1>Profile Content</h1>
-                </div>
+        <main className="main">
+            <div>
+                <h1>profile</h1>
             </div>
-            {/* Main content */}
-            <div className={`main-content ${sidebarOpen ? 'sidebar-open' : ''}`}>
-                {/* Add your main content here */}
-                <h2>Profile Page</h2>
-            </div>
-        </div>
-    );
+        </main>
+    )
 }
