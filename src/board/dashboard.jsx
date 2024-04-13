@@ -34,7 +34,7 @@ export default function Dashboard() { // Capitalized component name
                         )}
                     </div>
                     <div>
-                        <h2>Schedule Today</h2>
+                        <h2>Appointment</h2>
                     </div>
                     <div>
                         <h2>Task Today </h2>
@@ -43,7 +43,7 @@ export default function Dashboard() { // Capitalized component name
                         <h2>Goal </h2>
                     </div>
                     <div>
-                        <h2>Deadlines </h2>
+                        <h2>Notes </h2>
                     </div>
                 </div>
             )}

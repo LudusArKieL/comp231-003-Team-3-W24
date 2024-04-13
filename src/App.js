@@ -13,6 +13,8 @@ import moment from 'moment';
 function App() {
     const [openDashboard, setDashboard] = useState(true);
     const [openRightboard, setRightBoard] = useState(true);
+    const [openComponents, setComponents] = useState(true);
+    const [whichComponents, setWhich] = useState("");
 
     const toggleDashboard = () => {
         setDashboard(!openDashboard);
@@ -20,8 +22,17 @@ function App() {
 
     const toggleRightboard = () => {
         setRightBoard(!openRightboard);
+        if (!openComponents) {
+            setComponents(!openComponents)
+        }
     };
 
+    const toggleComponents = (Component) => {
+        setComponents(!openComponents);
+        setWhich(Component);
+    };
+
+    console.log(whichComponents);
     const today = moment();
 
     const [currentMonthMoment, setCurrentMonth] = useState(today);
@@ -29,7 +40,7 @@ function App() {
     const incrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).add(1, 'months'))
     }
-    
+
     const decrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).subtract(1, 'months'))
     }
@@ -59,7 +70,15 @@ function App() {
                     </Routes>
                 </main>
                 <section className={openRightboard ? "rightboard" : "rightboard active"} id="rightboard">
-                    <Rightboard toggleRightboard={toggleRightboard} />
+                    <Rightboard
+                        toggleRightboard={toggleRightboard}
+                        toggleComponents={toggleComponents}
+                    />
+                </section>
+                <section className={openComponents ? "components" : "components active"}>
+                    <Routes>
+                        <Route path="/" element={whichComponents} />
+                    </Routes>
                 </section>
             </div>
         </>

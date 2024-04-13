@@ -6,23 +6,38 @@ import { SiSimpleanalytics } from "react-icons/si";
 import { GiSkills } from "react-icons/gi";
 import { AiOutlineQuestionCircle, AiOutlineExclamationCircle } from "react-icons/ai";
 import { LuAlarmClock } from "react-icons/lu";
+import Notes from '../components/notes';
+import Timer from '../components/timer';
+import Skill from '../components/skill';
+import Spotify from '../components/spotify';
+import Analysis from '../components/analysis';
 import '../style/rightboard.css'
 
-export default function Rightboard({ toggleRightboard }) {
+export default function Rightboard({ toggleRightboard, toggleComponents }) {
   return (
     <div className="rightboard-container">
       <FiArrowRight className="arrow-btn" onClick={toggleRightboard} />
       <div className="tool">
-        <FaNoteSticky className="notes" />
-        <LuAlarmClock className="timer" />
-        <GiSkills className="skills" />
-        <FaItunesNote className="Spotify" />
-        <SiSimpleanalytics className="analysis" />
+        <FaNoteSticky
+          className="notes"
+          onClick={() => toggleComponents(Notes)}
+        />
+        <LuAlarmClock className="timer"
+          onClick={() => toggleComponents(Timer)}
+        />
+        <GiSkills className="skills"
+          onClick={() => toggleComponents(Skill)}
+        />
+        <FaItunesNote className="Spotify"
+          onClick={() => toggleComponents(Spotify)}
+        />
+        <SiSimpleanalytics className="analysis"
+          onClick={() => toggleComponents(Analysis)}
+        />
       </div>
       <hr />
       <div className="information">
         <ul>
-
           <CustomLink to="/about">
             <AiOutlineExclamationCircle />
           </CustomLink>
