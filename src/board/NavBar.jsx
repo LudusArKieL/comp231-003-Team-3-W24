@@ -7,7 +7,7 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
 import '../style/navStyle.css';
 
-export default function Navbar({ toggleDashboard, months, currentDay, changeCurrentDay }) {
+export default function Navbar({ toggleDashboard, currentMonthMoment, incrementMonth, decrementMonth }) {
     const resovledPath = useResolvedPath("./");
     const itscalendar = useMatch({ path: resovledPath.pathname, end: true });
 
@@ -21,14 +21,13 @@ export default function Navbar({ toggleDashboard, months, currentDay, changeCurr
                 <h1><span>Time</span>Master</h1>
             </div>
 
-            {/* Conditionally render the month div based on itscalendar state */}
             {itscalendar && (
                 <div className="month">
-                    <AiOutlineArrowLeft />
+                    <AiOutlineArrowLeft onClick={decrementMonth} />
                     <div className="calendar-header">
-                        <h3>{months[currentDay.getMonth()]} {currentDay.getFullYear()}</h3>
+                        <h1>{currentMonthMoment.format('MMMM YYYY')}</h1>
                     </div>
-                    <AiOutlineArrowRight />
+                    <AiOutlineArrowRight onClick={incrementMonth} />
                     <div className="dropdown">
                         <DropdownButton id="dropdown" title="Dropdown button">
                             <Dropdown.Item href="#/action-1">Daily</Dropdown.Item>
@@ -53,7 +52,7 @@ export default function Navbar({ toggleDashboard, months, currentDay, changeCurr
                     </CustomLink>
                 </div>
                 <CustomLink to="/profile">
-                    <CgProfile className="profile-icon" size={32}/>
+                    <CgProfile className="profile-icon" size={32} />
                     Profile
                 </CustomLink>
             </ul>

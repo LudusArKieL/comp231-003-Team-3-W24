@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 //import axios from 'axios';
 import { Route, Routes } from "react-router-dom"
-import Navbar from './pages/NavBar';
+import Navbar from './board/NavBar';
 import Home from './pages/Home';
 import Dashboard from './board/dashboard';
 import Rightboard from './board/rightboard';
 import Project from './pages/Project';
 import Profile from './pages/Profile';
 import About from './pages/About';
-
+import moment from 'moment';
 
 function App() {
     const [openDashboard, setDashboard] = useState(true);
     const [openRightboard, setRightBoard] = useState(true);
-    const [currentDay, setCurrentDay] = useState(new Date()); // State for current dayc
 
     const toggleDashboard = () => {
         setDashboard(!openDashboard);
@@ -23,29 +22,37 @@ function App() {
         setRightBoard(!openRightboard);
     };
 
-    const months = ['January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
+    const today = moment();
 
-    const changeCurrentDay = (day) => {
-        setCurrentDay(new Date(day.year, day.month, day.number));
-    };
+    const [currentMonthMoment, setCurrentMonth] = useState(today);
+
+    const incrementMonth = () => {
+        setCurrentMonth(moment(currentMonthMoment).add(1, 'months'))
+    }
+    
+    const decrementMonth = () => {
+        setCurrentMonth(moment(currentMonthMoment).subtract(1, 'months'))
+    }
 
     return (
         <>
             <Navbar
                 toggleDashboard={toggleDashboard}
-                months={months}
-                currentDay={currentDay}
-                changeCurrentDay={changeCurrentDay}
+                currentMonthMoment={currentMonthMoment}
+                incrementMonth={incrementMonth}
+                decrementMonth={decrementMonth}
             />
             <div className='container'>
-                {/* Conditionally render the dashboard based on dashboardVisible state */}
                 <section className={openDashboard ? "dashboard" : "dashboard active"} id="dashboard">
                     <Dashboard />
                 </section>
                 <main className="main" id="main">
                     <Routes>
-                        <Route path="/" element={<Home />} />
+                        <Route path="/" element={
+                            <Home
+                                currentMonthMoment={currentMonthMoment}
+                            />
+                        } />
                         <Route path="/about" element={<About />} />
                         <Route path="/project" element={<Project />} />
                         <Route path="/profile" element={<Profile />} />
@@ -56,8 +63,7 @@ function App() {
                 </section>
             </div>
         </>
-    )
-
+    );
 
     //const apicall = () => {
     //axios.get('http://localhost:5000').then(() => {

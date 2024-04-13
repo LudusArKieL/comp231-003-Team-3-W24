@@ -33,11 +33,11 @@
 /* Menu button */
 .menu-btn {
     background-color: #333;
-    color: white;
     border: none;
     cursor: pointer;
-    padding: 10px;
-    border-radius: 50%;
+    padding-left: 1%;
+    padding-right: 1%;
+    border-radius: 20%;
     transition: background-color 0.3s;
 }
 
@@ -45,7 +45,6 @@
     background-color: #1111116f;
     color: red;
 }
-
 /* Navbar */
 .nav {
     border-bottom: 2px solid #111;
