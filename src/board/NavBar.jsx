@@ -5,7 +5,7 @@ import { AiOutlineArrowLeft, AiOutlineArrowRight, AiOutlineFundProjectionScreen,
 import { CgProfile } from "react-icons/cg";
 import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
-import '../style/navStyle.css';
+import '../Style/navStyle.css';
 
 export default function Navbar({ toggleDashboard, currentMonthMoment, incrementMonth, decrementMonth, settingView }) {
     const resovledPath = useResolvedPath("./");

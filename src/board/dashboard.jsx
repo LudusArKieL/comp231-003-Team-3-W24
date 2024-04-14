@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMatch, useResolvedPath } from "react-router-dom";
 import { IoIosAddCircleOutline } from "react-icons/io";
-import '../style/dashboard.css'
+import '../Style/dashboard.css'
 
 export default function Dashboard() { // Capitalized component name
     const calendar = useResolvedPath("./");
