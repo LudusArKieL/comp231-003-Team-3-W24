@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upgrade to Premium</title>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+  <form id="payment-form">
+    <input type="text" id="cardholder-name" placeholder="Cardholder Name">
+    <div id="card-element"><!--Stripe.js injects the Card Element--></div>
+    <button type="button" id="card-button">Upgrade to Premium</button>
+  </form>
+
+  <script>
+    var stripe = Stripe('YOUR_PUBLIC_KEY');
+    var elements = stripe.elements();
+    var cardElement = elements.create('card');
+    cardElement.mount('#card-element');
+
+    var cardholderName = document.getElementById('cardholder-name');
+    var cardButton = document.getElementById('card-button');
+
+    cardButton.addEventListener('click', function(ev) {
+      stripe.createToken(cardElement, {
+        name: cardholderName.value
+      }).then(function(result) {
+        if (result.error) {
+          console.log(result.error.message);
+        } else {
+          fetch('/upgrade', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: result.token.id, userId: 'user123' })
+          }).then(function(response) {
+            response.json().then(function(data) {
+              if (data.success) {
+                alert('Upgrade successful!');
+              } else {
+                alert('Upgrade failed: ' + data.message);
+              }
+            });
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
