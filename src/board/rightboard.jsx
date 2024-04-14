@@ -20,19 +20,19 @@ export default function Rightboard({ toggleRightboard, toggleComponents }) {
       <div className="tool">
         <FaNoteSticky
           className="notes"
-          onClick={() => toggleComponents(Notes)}
+          onClick={() => toggleComponents("Notes", Notes)}
         />
         <LuAlarmClock className="timer"
-          onClick={() => toggleComponents(Timer)}
+          onClick={() => toggleComponents("Timer", Timer)}
         />
         <GiSkills className="skills"
-          onClick={() => toggleComponents(Skill)}
+          onClick={() => toggleComponents("Skill", Skill)}
         />
         <FaItunesNote className="Spotify"
-          onClick={() => toggleComponents(Spotify)}
+          onClick={() => toggleComponents("Spotify", Spotify)}
         />
         <SiSimpleanalytics className="analysis"
-          onClick={() => toggleComponents(Analysis)}
+          onClick={() => toggleComponents("Analysis", Analysis)}
         />
       </div>
       <hr />

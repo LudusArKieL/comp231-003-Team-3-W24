@@ -7,9 +7,10 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
 import '../style/navStyle.css';
 
-export default function Navbar({ toggleDashboard, currentMonthMoment, incrementMonth, decrementMonth }) {
+export default function Navbar({ toggleDashboard, currentMonthMoment, incrementMonth, decrementMonth, settingView }) {
     const resovledPath = useResolvedPath("./");
     const itscalendar = useMatch({ path: resovledPath.pathname, end: true });
+
 
     return (
         <nav className="nav">
@@ -30,10 +31,9 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                     <AiOutlineArrowRight onClick={incrementMonth} />
                     <div className="dropdown">
                         <DropdownButton id="dropdown" title="Dropdown button">
-                            <Dropdown.Item href="#/action-1">Daily</Dropdown.Item>
-                            <Dropdown.Item href="#/action-2">Weekly</Dropdown.Item>
-                            <Dropdown.Item href="#/action-3">Monthly</Dropdown.Item>
-                            <Dropdown.Item href="#/action-3">Yearly</Dropdown.Item>
+                            <Dropdown.Item onClick={() => settingView("Daily")}>Daily</Dropdown.Item>
+                            <Dropdown.Item onClick={() => settingView("Weekly")}>Weekly</Dropdown.Item>
+                            <Dropdown.Item onClick={() => settingView("Monthly")}>Monthly</Dropdown.Item>
                         </DropdownButton>
                     </div>
                 </div>

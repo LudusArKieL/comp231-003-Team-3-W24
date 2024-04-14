@@ -30,6 +30,7 @@ export default function Dashboard() { // Capitalized component name
                                 <button>Appointment</button>
                                 <button>Event</button>
                                 <button>Task</button>
+                                <button>Goal</button>
                             </div>
                         )}
                     </div>
@@ -41,9 +42,6 @@ export default function Dashboard() { // Capitalized component name
                     </div>
                     <div>
                         <h2>Goal </h2>
-                    </div>
-                    <div>
-                        <h2>Notes </h2>
                     </div>
                 </div>
             )}

@@ -2,16 +2,17 @@ import { useState } from "react";
 import moment from "moment";
 
 const dayOfTheWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hoursOfDay = [...Array(24).keys()];
 
-export const Calendar = ({ currentMonthMoment }) => {
-
-    let today = moment(); // Get the current date
-    let firstDayOfMonth = currentMonthMoment.clone().startOf('month');
+export const WeeklyView = ({ currentMonthMoment }) => {
+    const [selectedDay, setSelectedDay] = useState(null);
+    let today = moment();
+    let firstDayOfMonth = currentMonthMoment.clone();
     let weekdayOfFirstDay = firstDayOfMonth.day();
-    let [selectedDay, setSelectedDay] = useState(null); // State to track the selected day
+    let numberOfDays = 7;
     let currentDays = [];
 
-    for (let day = 0; day < 35; day++) {
+    for (let day = 0; day < numberOfDays; day++) {
         if (day === 0 && weekdayOfFirstDay === 0) {
             firstDayOfMonth.subtract(7, 'days');
         } else if (day === 0) {
@@ -32,6 +33,10 @@ export const Calendar = ({ currentMonthMoment }) => {
         currentDays.push(calendarDay);
     }
 
+    const handleDayClick = (day) => {
+        setSelectedDay(day.number);
+    };
+
     // Group days by week
     let weeks = [];
     let week = [];
@@ -42,33 +47,38 @@ export const Calendar = ({ currentMonthMoment }) => {
             week = [];
         }
     });
-    // Function to handle day click
-    const handleDayClick = (day) => {
-        setSelectedDay(day.number); // Update the selected day only if it belongs to the current month
-    };
 
     return (
         <tbody>
             <tr className="table-header">
+                <th></th> {/* Empty cell for the hours column */}
                 {dayOfTheWeek.map((weekday, index) => (
                     <th key={index} className="weekday"><p>{weekday}</p></th>
                 ))}
             </tr>
-            {
-                weeks.map((week, weekIndex) => (
-                    <tr key={weekIndex} className="table-content">
-                        {week.map((day, dayIndex) => (
-                            <td key={dayIndex} className={"calendar-day"
+            {/* Rows for the hours */}
+            {hoursOfDay.map((hour) => (
+                <tr key={hour} className="table-content">
+                    {/* Display the hour in the first column */}
+                    <td className="hour-cell"><p>{hour}:00</p></td>
+                </tr>
+            ))}
+            {/* Rows for the days */}
+            {weeks.map((week, weekIndex) => (
+                <tr key={weekIndex} className="table-content">
+                    {week.map((day, dayIndex) => (
+                        <td key={dayIndex} className="calendar-day">
+                            <div className={"day-cell"
                                 + (day.currentMonth ? " current" : "")
                                 + (day.today ? " selected" : "")
                                 + (day.selected && day.currentMonth ? " selected" : "")}
-                                onClick={() => handleDayClick(day)}> {/* Pass only the date property */}
+                                onClick={() => handleDayClick(day)}>
                                 <p>{day.number}</p>
-                            </td>
-                        ))}
-                    </tr>
-                ))
-            }
+                            </div>
+                        </td>
+                    ))}
+                </tr>
+            ))}
         </tbody>
     )
 };

@@ -15,7 +15,12 @@ function App() {
     const [openRightboard, setRightBoard] = useState(true);
     const [openComponents, setComponents] = useState(true);
     const [whichComponents, setWhich] = useState("");
+    const [render, setComponentRender] = useState("");
+    const [view, setView] = useState("");
 
+    const settingView = (view) =>{
+        setView(view);
+    }
     const toggleDashboard = () => {
         setDashboard(!openDashboard);
     };
@@ -27,12 +32,21 @@ function App() {
         }
     };
 
-    const toggleComponents = (Component) => {
-        setComponents(!openComponents);
-        setWhich(Component);
+    const toggleComponents = (Component, render) => {
+        if (!whichComponents) {
+            setComponents(!openComponents);
+            setWhich(Component); // Make sure Component is the actual function reference
+            setComponentRender(render)
+        } else {
+            if (whichComponents === Component) {
+                setComponents(!openComponents);
+            } else {
+                setWhich(Component);
+                setComponentRender(render)
+            }
+        }
     };
 
-    console.log(whichComponents);
     const today = moment();
 
     const [currentMonthMoment, setCurrentMonth] = useState(today);
@@ -52,6 +66,7 @@ function App() {
                 currentMonthMoment={currentMonthMoment}
                 incrementMonth={incrementMonth}
                 decrementMonth={decrementMonth}
+                settingView = {settingView}
             />
             <div className='container'>
                 <section className={openDashboard ? "dashboard" : "dashboard active"} id="dashboard">
@@ -62,10 +77,11 @@ function App() {
                         <Route path="/" element={
                             <Home
                                 currentMonthMoment={currentMonthMoment}
+                                view={view}
                             />
                         } />
                         <Route path="/about" element={<About />} />
-                        <Route path="/project" element={<Project /> }onclick={toggleComponents} />
+                        <Route path="/project" element={<Project />} />
                         <Route path="/profile" element={<Profile />} />
                     </Routes>
                 </main>
@@ -77,7 +93,8 @@ function App() {
                 </section>
                 <section className={openComponents ? "components" : "components active"}>
                     <Routes>
-                        <Route path="/" element={whichComponents} />
+                        <Route path="/" element={render} />
+                        <Route path="/project" element={render} />
                     </Routes>
                 </section>
             </div>
