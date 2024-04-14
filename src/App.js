@@ -65,7 +65,7 @@ function App() {
                             />
                         } />
                         <Route path="/about" element={<About />} />
-                        <Route path="/project" element={<Project />} />
+                        <Route path="/project" element={<Project /> }onclick={toggleComponents} />
                         <Route path="/profile" element={<Profile />} />
                     </Routes>
                 </main>

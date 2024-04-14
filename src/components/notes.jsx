@@ -1,7 +1,8 @@
-export default function Timer() {
+export default function Notes() {
     return (
         <div>
-            <h1>Timer</h1>
+            <h1>notes</h1>
+            <h2>kjhkjgk</h2>
         </div>
     )
 }
