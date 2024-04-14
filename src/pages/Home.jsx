@@ -1,7 +1,7 @@
 import { MonthlyView } from "../Script/MonthlyView.js";
 import DailyView from "../Script/DailyView.js";
 import { WeeklyView } from "../Script/WeeklyView.js";
-import '../style/calendar.css';
+import '../Style/calendar.css';
 
 export default function Home({ currentMonthMoment, view }) {
     let componentToRender;

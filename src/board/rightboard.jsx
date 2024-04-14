@@ -11,7 +11,7 @@ import Timer from '../components/timer';
 import Skill from '../components/skill';
 import Spotify from '../components/spotify';
 import Analysis from '../components/analysis';
-import '../style/rightboard.css'
+import '../Style/rightboard.css'
 
 export default function Rightboard({ toggleRightboard, toggleComponents }) {
   return (
