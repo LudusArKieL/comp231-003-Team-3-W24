@@ -31,6 +31,7 @@ code {
   border-right: 1px solid #333;
   width: 10%;
   transition: all .5s ease;
+  z-index: 2;
 }
 
 .dashboard.active{
@@ -44,6 +45,7 @@ code {
   background-color: rgba(239, 239, 240, 0.8);
   flex-grow: 1; /* Occupy remaining space */
   transition: all .5s ease;
+  z-index: 1;
 }
 
 
@@ -51,6 +53,7 @@ code {
   background-color: rgba(239, 239, 240, 0.7);
   border-left: 1px solid #333;
   width: 2.5%;
+  z-index: 2;
 }
 
 .rightboard.active {
