@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management</title>
+</head>
+<body>
+    <h1>Task Management</h1>
+
+    <!-- Form to set a due date for a task -->
+    <form id="dueDateForm">
+        <input type="text" id="taskId" placeholder="Task ID">
+        <input type="date" id="dueDate" placeholder="Due Date">
+        <button type="submit">Set Due Date</button>
+    </form>
+
+    <!-- Form to set a reminder for a task -->
+    <form id="reminderForm">
+        <input type="text" id="reminderTaskId" placeholder="Task ID">
+        <input type="datetime-local" id="reminderDate" placeholder="Reminder Date">
+        <button type="submit">Set Reminder</button>
+    </form>
+
+    <!-- Form to assign a task to a collaborator -->
+    <form id="assignForm">
+        <input type="text" id="assignTaskId" placeholder="Task ID">
+        <input type="text" id="collaboratorId" placeholder="Collaborator ID">
+        <button type="submit">Assign Task</button>
+    </form>
+
+    <script>
+        // Helper function to send a POST request
+        function post(url, data) {
+            return fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data),
+            });
+        }
+
+        // Set up event listeners for forms
+        document.getElementById('dueDateForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const taskId = document.getElementById('taskId').value;
+            const dueDate = document.getElementById('dueDate').value;
+            post('/task/' + taskId + '/setDueDate', { dueDate });
+        });
+
+        document.getElementById('reminderForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const taskId = document.getElementById('reminderTaskId').value;
+            const reminderDate = document.getElementById('reminderDate').value;
+            post('/task/' + taskId + '/setReminder', { reminderDate });
+        });
+
+        document.getElementById('assignForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const taskId = document.getElementById('assignTaskId').value;
+            const collaboratorId = document.getElementById('collaboratorId').value;
+            post('/task/' + taskId + '/assign', { collaboratorId });
+        });
+    </script>
+</body>
+</html>

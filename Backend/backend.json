@@ -1,29 +1,26 @@
 const express = require('express');
-const stripe = require('stripe')('YOUR_SECRET_KEY');
-const router = express.Router();
+const app = express();
+const bodyParser = require('body-parser');
+const PORT = 3000;
 
-router.post('/upgrade', async (req, res) => {
-  const { token, userId } = req.body;
+app.use(bodyParser.json());
 
-  try {
-    const charge = await stripe.charges.create({
-      amount: 9900, // Amount in cents ($99.00)
-      currency: 'usd',
-      description: 'Upgrade to Premium Account',
-      source: token,
-    });
+// Endpoint to manage goals
+app.post('/api/goals', (req, res) => {
+    const { goal, deadline } = req.body;
+    if (!goal || !deadline) {
+        return res.status(400).json({ error: 'Goal and deadline are required' });
+    }
 
-    // On successful charge, update the user's account to 'Premium'
-    updateUserToPremium(userId); // Implement this function to update your database
-
-    res.send({ success: true, message: 'Account upgraded to Premium.' });
-  } catch (error) {
-    res.status(500).send({ success: false, message: error.message });
-  }
+    // Here you would typically insert the goal into a database
+    console.log(`Goal received: ${goal} with deadline ${deadline}`);
+    
+    res.status(201).send('Goal added successfully');
 });
 
-function updateUserToPremium(userId) {
-  // Database logic to update user's account status
-}
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
-module.exports = router;
+
+

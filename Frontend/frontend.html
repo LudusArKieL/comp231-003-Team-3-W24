@@ -1,49 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Upgrade to Premium</title>
-<script src="https://js.stripe.com/v3/"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Setting Interface</title>
 </head>
 <body>
-  <form id="payment-form">
-    <input type="text" id="cardholder-name" placeholder="Cardholder Name">
-    <div id="card-element"><!--Stripe.js injects the Card Element--></div>
-    <button type="button" id="card-button">Upgrade to Premium</button>
-  </form>
+    <h1>Set Your Goals</h1>
+    <form id="goalForm">
+        <label for="goal">Enter your goal:</label>
+        <input type="text" id="goal" name="goal" required>
+        <label for="deadline">Deadline:</label>
+        <input type="date" id="deadline" name="deadline" required>
+        <button type="submit">Submit Goal</button>
+    </form>
 
-  <script>
-    var stripe = Stripe('YOUR_PUBLIC_KEY');
-    var elements = stripe.elements();
-    var cardElement = elements.create('card');
-    cardElement.mount('#card-element');
-
-    var cardholderName = document.getElementById('cardholder-name');
-    var cardButton = document.getElementById('card-button');
-
-    cardButton.addEventListener('click', function(ev) {
-      stripe.createToken(cardElement, {
-        name: cardholderName.value
-      }).then(function(result) {
-        if (result.error) {
-          console.log(result.error.message);
-        } else {
-          fetch('/upgrade', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: result.token.id, userId: 'user123' })
-          }).then(function(response) {
-            response.json().then(function(data) {
-              if (data.success) {
-                alert('Upgrade successful!');
-              } else {
-                alert('Upgrade failed: ' + data.message);
-              }
-            });
-          });
-        }
-      });
-    });
-  </script>
+    <script src="goals.js"></script>
 </body>
 </html>
