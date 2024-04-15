@@ -1,3 +1,6 @@
+// Language: JavaScript (React)
+// Framework: React
+// Packages: react-icons
 import { CustomLink } from '../Script/link';
 import { FiArrowRight } from "react-icons/fi";
 import { FaNoteSticky } from "react-icons/fa6";
@@ -13,6 +16,7 @@ import Spotify from '../components/spotify';
 import Analysis from '../components/analysis';
 import '../Style/rightboard.css'
 
+// Function: This component represents the rightboard section of the application. It contains various tools and information links.
 export default function Rightboard({ toggleRightboard, toggleComponents }) {
   return (
     <div className="rightboard-container">

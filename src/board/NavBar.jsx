@@ -1,14 +1,20 @@
-import { useMatch, useResolvedPath } from "react-router-dom";
+// Language: JavaScript (React)
+// Framework: React
+// Packages: react-router-domimport { useMatch, useResolvedPath } from "react-router-dom";
 import { useState } from "react";
+import { useMatch, useResolvedPath } from "react-router-dom";
 import { CustomLink } from '../Script/link';
 import { IoIosMenu } from "react-icons/io";
 import { AiOutlineArrowLeft, AiOutlineArrowRight, AiOutlineFundProjectionScreen, AiOutlineCalendar } from "react-icons/ai";
 import { CgProfile } from "react-icons/cg";
 import '../Style/navStyle.css';
 
+//Function: This component represents the navigation bar of the application. 
+//It includes buttons for toggling the dashboard, navigating through months 
+//in the calendar, and selecting different views.
 export default function Navbar({ toggleDashboard, currentMonthMoment, incrementMonth, decrementMonth, settingView }) {
-    const resovledPath = useResolvedPath("./");
-    const itscalendar = useMatch({ path: resovledPath.pathname, end: true });
+    const resolvedPath = useResolvedPath("./");
+    const isCalendar = useMatch({ path: resolvedPath.pathname, end: true });
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const toggleDropdown = () => {
@@ -24,7 +30,7 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                 <span><img src="" alt="" />logo</span>
                 <h1><span>Time</span>Master</h1>
             </div>
-            {itscalendar && (
+            {isCalendar && (
                 <div className="month">
                     <AiOutlineArrowLeft onClick={decrementMonth} />
                     <div className="calendar-header">
@@ -32,9 +38,9 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                     </div>
                     <AiOutlineArrowRight onClick={incrementMonth} />
                     <div className="dropdown">
-                        <button className="button-13" onClick={toggleDropdown} >view</button>
+                        <button className="button-13" onClick={toggleDropdown}>view</button>
                         {dropdownOpen && (
-                            <div className="dropdown-content" >
+                            <div className="dropdown-content">
                                 <button className="button-13" onClick={() => settingView("Daily")}> Daily View</button>
                                 <button className="button-13" onClick={() => settingView("Weekly")}>Weekly View</button>
                                 <button className="button-13" onClick={() => settingView("Monthly")}>Monthly</button>
@@ -50,7 +56,7 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                             <AiOutlineCalendar className="radiobutton" />
                         </label>
                     </CustomLink>
-                    <CustomLink to="/project" >
+                    <CustomLink to="/project">
                         <label>
                             <AiOutlineFundProjectionScreen className="radiobutton" />
                         </label>

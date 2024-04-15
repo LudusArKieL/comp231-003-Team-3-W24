@@ -1,5 +1,8 @@
+// Language: JavaScript (React)
+// Framework: React
+// Packages: axios, react-router-dom, moment
 import React, { useState } from 'react';
-//import axios from 'axios';
+import axios from 'axios';
 import { Route, Routes } from "react-router-dom"
 import Navbar from './board/NavBar';
 import Home from './pages/Home';
@@ -10,51 +13,58 @@ import Profile from './pages/Profile';
 import About from './pages/About';
 import moment from 'moment';
 
-function App() {
-    const [openDashboard, setDashboard] = useState(true);
-    const [openRightboard, setRightBoard] = useState(true);
-    const [openComponents, setComponents] = useState(true);
-    const [whichComponents, setWhich] = useState("");
-    const [render, setComponentRender] = useState("");
-    const [view, setView] = useState("");
 
-    const settingView = (view) =>{
-        setView(view);
+// Function: This component represents the main application. It manages the state of various UI components and renders them accordingly.
+function App() {
+    // State variables
+    const [isDashboardOpen, setDashboardOpen] = useState(true);
+    const [isRightboardOpen, setRightboardOpen] = useState(true);
+    const [isComponentsOpen, setComponentsOpen] = useState(true);
+    const [activeComponent, setActiveComponent] = useState("");
+    const [componentToRender, setComponentToRender] = useState("");
+    const [currentView, setCurrentView] = useState("");
+    const [currentMonthMoment, setCurrentMonth] = useState(moment());
+
+    // Function to set the current view
+    const setView = (view) => {
+        setCurrentView(view);
     }
+
+    // Function to toggle the dashboard visibility
     const toggleDashboard = () => {
-        setDashboard(!openDashboard);
+        setDashboardOpen(!isDashboardOpen);
     };
 
+    // Function to toggle the rightboard visibility
     const toggleRightboard = () => {
-        setRightBoard(!openRightboard);
-        if (!openComponents) {
-            setComponents(!openComponents)
+        setRightboardOpen(!isRightboardOpen);
+        if (!isComponentsOpen) {
+            setComponentsOpen(!isComponentsOpen)
         }
     };
 
+    // Function to toggle the visibility of components and set which component to render
     const toggleComponents = (Component, render) => {
-        if (!whichComponents) {
-            setComponents(!openComponents);
-            setWhich(Component); // Make sure Component is the actual function reference
-            setComponentRender(render)
+        if (!activeComponent) {
+            setComponentsOpen(!isComponentsOpen);
+            setActiveComponent(Component);
+            setComponentToRender(render);
         } else {
-            if (whichComponents === Component) {
-                setComponents(!openComponents);
+            if (activeComponent === Component) {
+                setComponentsOpen(!isComponentsOpen);
             } else {
-                setWhich(Component);
-                setComponentRender(render)
+                setActiveComponent(Component);
+                setComponentToRender(render);
             }
         }
     };
 
-    const today = moment();
-
-    const [currentMonthMoment, setCurrentMonth] = useState(today);
-
+    // Function to increment the current month
     const incrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).add(1, 'months'))
     }
 
+    // Function to decrement the current month
     const decrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).subtract(1, 'months'))
     }
@@ -66,10 +76,10 @@ function App() {
                 currentMonthMoment={currentMonthMoment}
                 incrementMonth={incrementMonth}
                 decrementMonth={decrementMonth}
-                settingView = {settingView}
+                settingView={setView}
             />
             <div className='container'>
-                <section className={openDashboard ? "dashboard" : "dashboard active"} id="dashboard">
+                <section className={isDashboardOpen ? "dashboard" : "dashboard active"} id="dashboard">
                     <Dashboard />
                 </section>
                 <main className="main" id="main">
@@ -77,7 +87,7 @@ function App() {
                         <Route path="/" element={
                             <Home
                                 currentMonthMoment={currentMonthMoment}
-                                view={view}
+                                view={currentView}
                             />
                         } />
                         <Route path="/about" element={<About />} />
@@ -85,34 +95,21 @@ function App() {
                         <Route path="/profile" element={<Profile />} />
                     </Routes>
                 </main>
-                <section className={openRightboard ? "rightboard" : "rightboard active"} id="rightboard">
+                <section className={isRightboardOpen ? "rightboard" : "rightboard active"} id="rightboard">
                     <Rightboard
                         toggleRightboard={toggleRightboard}
                         toggleComponents={toggleComponents}
                     />
                 </section>
-                <section className={openComponents ? "components" : "components active"}>
+                <section className={isComponentsOpen ? "components" : "components active"}>
                     <Routes>
-                        <Route path="/" element={render} />
-                        <Route path="/project" element={render} />
+                        <Route path="/" element={componentToRender} />
+                        <Route path="/project" element={componentToRender} />
                     </Routes>
                 </section>
             </div>
         </>
     );
-
-    //const apicall = () => {
-    //axios.get('http://localhost:5000').then(() => {
-    //console.log("test!.")
-    //})
-    //}
-    //return (
-    //<div className="App">
-    //<header className="App-header">
-    //<button onClick={apicall}> click me </button>
-    //</header>
-    //</div>
-    //);
 }
 
 export default App;

@@ -1,9 +1,9 @@
 export default function profile() {
     return (
-        <main className="main">
+        <div className="Profil-PopUp">
             <div>
                 <h1>profile</h1>
             </div>
-        </main>
+        </div>
     )
 }

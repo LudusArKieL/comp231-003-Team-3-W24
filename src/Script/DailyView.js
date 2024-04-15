@@ -1,8 +1,10 @@
+// Language: JavaScript (React)
 import { useState } from "react";
 import moment from "moment";
 
 const hoursOfDay = [...Array(24).keys()];
 
+// Function: This component represents the daily view section in the application. It displays time slots for each hour of the day.
 export const DailyView = ({ currentMonthMoment }) => {
     const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
     let today = moment();

@@ -1,9 +1,11 @@
+// Language: JavaScript (React)
 import { useState } from "react";
 import moment from "moment";
 
 const dayOfTheWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hoursOfDay = [...Array(24).keys()];
 
+// Function: This component represents a weekly view of a calendar.
 export const WeeklyView = ({ currentMonthMoment }) => {
     const [selectedDay, setSelectedDay] = useState(null);
     let today = moment();

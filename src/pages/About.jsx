@@ -1,6 +1,6 @@
 export default function about() {
     return (
-        <main className="main">
+        <main className="About-PopUp">
             <div>
                 <h1>about</h1>
             </div>

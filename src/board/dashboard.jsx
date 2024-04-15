@@ -1,9 +1,15 @@
+// Language: JavaScript (React)
+// Framework: React
+// Packages: react-router-dom
 import { useState } from "react";
 import { useMatch, useResolvedPath } from "react-router-dom";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { Popup } from "../Script/popup";
 import '../Style/dashboard.css'
 
+//Function: This component represents the dashboard section of the application. 
+//It displays different sections based on the current route (calendar or project) 
+//and provides functionality to create appointments, events, tasks, and goals.
 export default function Dashboard() {
     const calendar = useResolvedPath("./");
     const itscalendar = useMatch({ path: calendar.pathname, end: true });

@@ -1,5 +1,7 @@
+// Language: JavaScript (React)
 import { useState } from "react";
 
+// Function: This component represents a section for taking notes. It allows users to add and delete notes.
 export function NotesSection() {
     const [notes, setNotes] = useState([]);
     const [inputValue, setInputValue] = useState('');

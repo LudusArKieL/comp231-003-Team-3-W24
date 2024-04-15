@@ -1,6 +1,8 @@
+// Language: JavaScript (React)
 import { useState } from "react";
 import '../Style/popup.css'
 
+// Function: This component represents a popup for creating appointments. It includes input fields for title, description, and time.
 export function Popup({ onClose, onCreate }) {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");

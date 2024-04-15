@@ -1,4 +1,5 @@
-
+// Language: JavaScript (React)
+// Function: This component represents the Spotify playlist loader. It embeds a Spotify playlist iframe.
 export default function  LoadSpotify (playlist){
   console.log(playlist)
   return (

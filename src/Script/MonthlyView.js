@@ -1,17 +1,23 @@
+// Language: JavaScript (React)
 import { useState } from "react";
 import moment from "moment";
 
 const dayOfTheWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const hoursOfDay = [...Array(24).keys()];
 
-export const MonthlyView = ({ currentMonthMoment}) => {
+// Function: This component represents the monthly view section in the application. It displays a calendar view for the current month.
+export const MonthlyView = ({ currentMonthMoment }) => {
     let today = moment(); // Get the current date
 
+    // Determine the first day of the current month and its weekday
     let firstDayOfMonth = currentMonthMoment.clone().startOf('month');
     let weekdayOfFirstDay = firstDayOfMonth.day();
-    let [selectedDay, setSelectedDay] = useState(null); // State to track the selected day
-    let currentDays = [];
 
+    // State to track the selected day
+    let [selectedDay, setSelectedDay] = useState(null);
+
+    // Generate days for the current month
+    let currentDays = [];
     for (let day = 0; day < 35; day++) {
         if (day === 0 && weekdayOfFirstDay === 0) {
             firstDayOfMonth.subtract(7, 'days');
@@ -27,7 +33,7 @@ export const MonthlyView = ({ currentMonthMoment}) => {
             month: firstDayOfMonth.month(),
             number: firstDayOfMonth.date(),
             today: firstDayOfMonth.isSame(today, 'day'), // Check if it's the current day
-            selected: firstDayOfMonth.date() === selectedDay, // Check if it's the current day
+            selected: firstDayOfMonth.date() === selectedDay, // Check if it's the selected day
             year: firstDayOfMonth.year()
         };
         currentDays.push(calendarDay);
@@ -43,6 +49,7 @@ export const MonthlyView = ({ currentMonthMoment}) => {
             week = [];
         }
     });
+
     // Function to handle day click
     const handleDayClick = (day) => {
         setSelectedDay(day.number); // Update the selected day only if it belongs to the current month
@@ -71,5 +78,5 @@ export const MonthlyView = ({ currentMonthMoment}) => {
                 ))
             }
         </tbody>
-    )
+    );
 };
