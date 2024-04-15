@@ -1,7 +1,9 @@
+import Timer from "../Script/Timer"
+
 export default function Tool() {
     return (
         <div>
-            <h1>clock tool</h1>
+            <Timer></Timer>
         </div>
     )
 }

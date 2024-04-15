@@ -44,6 +44,6 @@ export default function Rightboard({ toggleRightboard, toggleComponents }) {
           <AiOutlineQuestionCircle className="question" />
         </ul>
       </div>
-    </div >
+    </div>
   );
 }

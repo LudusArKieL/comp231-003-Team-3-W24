@@ -1,5 +1,5 @@
 import { useState } from "react";
-import '../style/popup.css'
+import '../Style/popup.css'
 
 export function Popup({ onClose, onCreate }) {
     const [title, setTitle] = useState("");
@@ -17,7 +17,7 @@ export function Popup({ onClose, onCreate }) {
         // Close the popup
         onClose();
     };
-
+    
     return (
         <div className="popup">
             <div className="popup-inner">

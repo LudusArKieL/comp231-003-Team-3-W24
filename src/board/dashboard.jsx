@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMatch, useResolvedPath } from "react-router-dom";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { Popup } from "../Script/popup";
-import '../style/dashboard.css'
+import '../Style/dashboard.css'
 
 export default function Dashboard() {
     const calendar = useResolvedPath("./");
@@ -29,7 +29,7 @@ export default function Dashboard() {
 
     const handleCreateAppointment = ({ title, description, time }) => {
         // Handle creation of appointment data here
-        console.log("Creating appointment:", { title, description, time });
+        console.log("Creating }" + {selectedButton} + ":", { title, description, time });
     };
 
     return (
@@ -45,9 +45,7 @@ export default function Dashboard() {
                         {dropdownOpen && (
                             <div className="dropdown">
                                 <div className="dropdown-content">
-                                    <button onClick={() => handlePopupOpen("Appointment")}>
-                                        Appointment
-                                    </button>
+                                    <button onClick={() => handlePopupOpen("Appointment")}>Appointment</button>
                                     <button onClick={() => handlePopupOpen("Event")} >Event</button>
                                     <button onClick={() => handlePopupOpen("Task")}>Task</button>
                                     <button onClick={() => handlePopupOpen("Goal")}>Goal</button>
