@@ -82,6 +82,7 @@ code {
 .components{
   width: 0%;
   transition: all .5s ease;
+  visibility: hidden;
 }
 
 .components.active{
@@ -89,4 +90,5 @@ code {
   border-left: 1px solid #333;
   width: 15%;
   transition: all .5s ease;
+  visibility: visible;
 }

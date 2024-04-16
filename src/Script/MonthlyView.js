@@ -18,7 +18,7 @@ export const MonthlyView = ({ currentMonthMoment }) => {
 
     // Generate days for the current month
     let currentDays = [];
-    for (let day = 0; day < 35; day++) {
+    for (let day = 0; day < 42; day++) {
         if (day === 0 && weekdayOfFirstDay === 0) {
             firstDayOfMonth.subtract(7, 'days');
         } else if (day === 0) {

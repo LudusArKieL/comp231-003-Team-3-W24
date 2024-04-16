@@ -64,9 +64,10 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                 </div>
                 <CustomLink to="/profile">
                     <CgProfile className="profile-icon" size={32} />
-                    Profile
+                    Login
                 </CustomLink>
             </ul>
         </nav>
+        
     )
 }
