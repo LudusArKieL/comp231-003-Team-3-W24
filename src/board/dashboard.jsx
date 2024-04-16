@@ -35,8 +35,14 @@ export default function Dashboard() {
 
     const handleCreateAppointment = ({ title, description, time }) => {
         // Handle creation of appointment data here
-        console.log("Creating }" + {selectedButton} + ":", { title, description, time });
+        let appointment ={
+            appointmentTitle : title,
+            appointmentDescription : description,
+            appointmentTime : time
+        }
     };
+
+    
 
     return (
         <div className="dashboard-container">
@@ -61,6 +67,7 @@ export default function Dashboard() {
                     </div>
                     <div>
                         <h2>Appointment</h2>
+                        <h1 value="appointmentTitle "></h1>
                     </div>
                     <div>
                         <h2>Task Today</h2>

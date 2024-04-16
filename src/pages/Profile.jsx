@@ -1,9 +1,22 @@
+import '../Style/login.css';
+
 export default function profile() {
+
+
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        // Your login form submission logic here
+    };
+
     return (
-        <div className="Profil-PopUp">
-            <div>
-                <h1>profile</h1>
+        <div>
+            <h2>Login Form</h2>
+
+         
             </div>
-        </div>
-    )
+    
+    );
+
+
 }

@@ -7,6 +7,7 @@ import { CustomLink } from '../Script/link';
 import { IoIosMenu } from "react-icons/io";
 import { AiOutlineArrowLeft, AiOutlineArrowRight, AiOutlineFundProjectionScreen, AiOutlineCalendar } from "react-icons/ai";
 import { CgProfile } from "react-icons/cg";
+import { profile } from '../pages/Profile';
 import '../Style/navStyle.css';
 
 //Function: This component represents the navigation bar of the application. 
@@ -21,6 +22,13 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
         setDropdownOpen(!dropdownOpen);
     };
 
+    const handleLoginClick = () => {
+        document.getElementById('id01').style.display = 'block';
+    };
+
+    const handleCloseModal = () => {
+        document.getElementById('id01').style.display = 'none';
+    };
     return (
         <nav className="nav">
             <button className="menu-btn">
