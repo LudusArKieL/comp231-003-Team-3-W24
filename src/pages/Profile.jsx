@@ -59,6 +59,8 @@ export default function Profile({ onClose }) {
                     <button type="submit">Submit</button>
                 </form>
             </div>
-        </div>
-    )
+
+    );
+
+
 }

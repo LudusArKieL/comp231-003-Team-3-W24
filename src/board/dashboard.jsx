@@ -61,6 +61,8 @@ export default function Dashboard() {
         console.log("Creating", selectedButton, ":", { title, description, date });
     };
 
+    
+
     return (
         <div className="dashboard-container">
             {itscalendar && (
@@ -83,15 +85,6 @@ export default function Dashboard() {
                     </div>
                     <div className="Appointment">
                         <h2>Appointment</h2>
-                        <ul>
-                            {appointments.map((appointment, index) => (
-                                <li key={index}>
-                                    <p>{appointment.title}</p>
-                                    <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
-
-                                </li>
-                            ))}
-                        </ul>
                     </div>
                     <div className="Task">
                         <h2>Task Today</h2>
