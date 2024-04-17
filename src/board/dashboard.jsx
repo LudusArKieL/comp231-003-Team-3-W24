@@ -19,7 +19,11 @@ export default function Dashboard() {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [showPopup, setShowPopup] = useState(false);
     const [selectedButton, setSelectedButton] = useState("");
-    
+    const [appointments, setAppointments] = useState([]);
+    const [events, setEvents] = useState([]);
+    const [tasks, setTasks] = useState([]);
+    const [goals, setGoals] = useState([]);
+
     const toggleDropdown = () => {
         setDropdownOpen(!dropdownOpen);
     };
@@ -33,9 +37,28 @@ export default function Dashboard() {
         setShowPopup(false);
     };
 
-    const handleCreateAppointment = ({ title, description, time }) => {
-        // Handle creation of appointment data here
-        console.log("Creating }" + {selectedButton} + ":", { title, description, time });
+    const handleCreateAppointment = ({ title, description, date }) => {
+        const newAppointment = { title, description, date };
+        setAppointments([...appointments, newAppointment]);
+        console.log("Creating", selectedButton, ":", { title, description, date });
+    };
+
+    const handleCreateEvent = ({ title, description, date }) => {
+        const newEvent = { title, description, date };
+        setEvents([...events, newEvent]);
+        console.log("Creating", selectedButton, ":", { title, description, date });
+    };
+
+    const handleCreateTask = ({ title, description, date }) => {
+        const newTask = { title, description, date };
+        setTasks([...tasks, newTask]);
+        console.log("Creating", selectedButton, ":", { title, description, date });
+    };
+
+    const handleCreateGoal = ({ title, description, date }) => {
+        const newGoal = { title, description, date };
+        setGoals([...goals, newGoal]);
+        console.log("Creating", selectedButton, ":", { title, description, date });
     };
 
     return (
@@ -47,26 +70,48 @@ export default function Dashboard() {
                             <IoIosAddCircleOutline size={40} />
                             <span>Create</span>
                         </button>
-                        {/* Dropdown content */}
                         {dropdownOpen && (
                             <div className="dropdown">
                                 <div className="dropdown-content">
                                     <button onClick={() => handlePopupOpen("Appointment")}>Appointment</button>
-                                    <button onClick={() => handlePopupOpen("Event")} >Event</button>
+                                    <button onClick={() => handlePopupOpen("Event")}>Event</button>
                                     <button onClick={() => handlePopupOpen("Task")}>Task</button>
                                     <button onClick={() => handlePopupOpen("Goal")}>Goal</button>
                                 </div>
                             </div>
                         )}
                     </div>
-                    <div>
+                    <div className="Appointment">
                         <h2>Appointment</h2>
+                        <ul>
+                            {appointments.map((appointment, index) => (
+                                <li key={index}>
+                                    <p>{appointment.title}</p>
+                                    <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
+
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                    <div>
+                    <div className="Task">
                         <h2>Task Today</h2>
+                        {tasks.map((appointment, index) => (
+                            <li key={index}>
+                                <p>{appointment.title}</p>
+                                <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
+
+                            </li>
+                        ))}
                     </div>
-                    <div>
+                    <div className="Goal">
                         <h2>Goal</h2>
+                        {goals.map((appointment, index) => (
+                            <li key={index}>
+                                <p>{appointment.title}</p>
+                                <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
+
+                            </li>
+                        ))}
                     </div>
                 </div>
             )}
@@ -77,33 +122,48 @@ export default function Dashboard() {
                             <IoIosAddCircleOutline size={40} />
                             <span>Create</span>
                         </button>
-                        {/* Dropdown content */}
                         {dropdownOpen && (
                             <div className="dropdown">
                                 <div className="dropdown-content">
-                                    <button onClick={() => handlePopupOpen("Task")}>
-                                        Task
-                                    </button>
+                                    <button onClick={() => handlePopupOpen("Task")}>Task</button>
                                 </div>
                             </div>
                         )}
                     </div>
-                    <div>
+                    <div className="Task">
                         <h2>Task Today</h2>
+                        {tasks.map((appointment, index) => (
+                            <li key={index}>
+                                <p>{appointment.title}</p>
+                                <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
+
+                            </li>
+                        ))}
                     </div>
-                    <div>
+                    <div className="Goal">
                         <h2>Goal</h2>
+                        {goals.map((appointment, index) => (
+                            <li key={index}>
+                                <p>{appointment.title}</p>
+                                <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
+
+                            </li>
+                        ))}
                     </div>
                     <div>
                         <h2>Deadlines</h2>
                     </div>
                 </div>
             )}
-            {/* Render the popup if showPopup state is true */}
             {showPopup && (
                 <Popup
                     onClose={handlePopupClose}
-                    onCreate={handleCreateAppointment}
+                    onCreate={
+                        selectedButton === "Appointment" ? handleCreateAppointment :
+                            selectedButton === "Event" ? handleCreateEvent :
+                                selectedButton === "Task" ? handleCreateTask :
+                                    handleCreateGoal
+                    }
                 />
             )}
         </div>

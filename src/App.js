@@ -67,11 +67,6 @@ function App() {
     const decrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).subtract(1, 'months'))
     }
-    const apicall = () => {
-    axios.get('http://localhost:5000').then(() => {
-    console.log("test!.")
-    })
-    }
     return (
         <>
             <Navbar
@@ -86,7 +81,6 @@ function App() {
                     <Dashboard />
                 </section>
                 <main className="main" id="main">
-    <button onClick={apicall}> click me </button>
                     <Routes>
                         <Route path="/" element={
                             <Home
