@@ -2,13 +2,12 @@
 // Framework: React
 // Packages: axios, react-router-dom, moment
 import React, { useState } from 'react';
-import axios from 'axios';
 import { Route, Routes } from "react-router-dom"
 import Navbar from './board/NavBar';
 import Home from './pages/Home';
 import Dashboard from './board/dashboard';
 import Rightboard from './board/rightboard';
-import Project from './pages/Profile'
+import Project from './pages/Project';
 import Profile from './pages/Profile';
 import About from './pages/About';
 import moment from 'moment';
