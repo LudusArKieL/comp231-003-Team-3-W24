@@ -5,6 +5,9 @@ import { useState } from "react";
 import { useMatch, useResolvedPath } from "react-router-dom";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { Popup } from "../Script/popup";
+import { IoMdHome } from "react-icons/io";
+import { FcCollaboration } from "react-icons/fc";
+import { MdOutlineSpaceDashboard } from "react-icons/md";
 import '../Style/dashboard.css'
 
 //Function: This component represents the dashboard section of the application. 
@@ -61,7 +64,7 @@ export default function Dashboard() {
         console.log("Creating", selectedButton, ":", { title, description, date });
     };
 
-    
+
 
     return (
         <div className="dashboard-container">
@@ -123,6 +126,15 @@ export default function Dashboard() {
                             </div>
                         )}
                     </div>
+                    <div className="home">
+                        <IoMdHome /> Home
+                    </div>
+                    <div className="Collaborator">
+                        <FcCollaboration /> Collaborator
+                    </div>
+                    <div className="Dashboard">
+                        <MdOutlineSpaceDashboard /> Dashboard
+                    </div>
                     <div className="Task">
                         <h2>Task Today</h2>
                         {tasks.map((appointment, index) => (
@@ -132,19 +144,6 @@ export default function Dashboard() {
 
                             </li>
                         ))}
-                    </div>
-                    <div className="Goal">
-                        <h2>Goal</h2>
-                        {goals.map((appointment, index) => (
-                            <li key={index}>
-                                <p>{appointment.title}</p>
-                                <p>{appointment.date ? appointment.date.toDateString() : ''}</p>
-
-                            </li>
-                        ))}
-                    </div>
-                    <div>
-                        <h2>Deadlines</h2>
                     </div>
                 </div>
             )}
