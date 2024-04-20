@@ -3,7 +3,6 @@ import { useState } from "react";
 import moment from "moment";
 
 const dayOfTheWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const hoursOfDay = [...Array(24).keys()];
 
 // Function: This component represents the monthly view section in the application. It displays a calendar view for the current month.
 export const MonthlyView = ({ currentMonthMoment }) => {
@@ -14,11 +13,37 @@ export const MonthlyView = ({ currentMonthMoment }) => {
     let weekdayOfFirstDay = firstDayOfMonth.day();
 
     // State to track the selected day
-    let [selectedDay, setSelectedDay] = useState(null);
+    const [selectedDay, setSelectedDay] = useState(null);
+
+    // State variables to store tasks, appointments, events, and goals
+    const [tasks, setTasks] = useState([]);
+    const [appointments, setAppointments] = useState([]);
+    const [events, setEvents] = useState([]);
+    const [goals, setGoals] = useState([]);
+
+    // Function to handle day click
+    const handleDayClick = (day) => {
+        setSelectedDay(day.number); // Update the selected day only if it belongs to the current month
+        // Filter tasks, appointments, events, and goals based on the selected date
+        const selectedDate = moment(`${day.year}-${day.month + 1}-${day.number}`, 'YYYY-MM-DD');
+        // Filter tasks for the selected date
+        const filteredTasks = tasks.filter(task => moment(task.date).isSame(selectedDate, 'day'));
+        // Filter appointments for the selected date
+        const filteredAppointments = appointments.filter(appointment => moment(appointment.date).isSame(selectedDate, 'day'));
+        // Filter events for the selected date
+        const filteredEvents = events.filter(event => moment(event.date).isSame(selectedDate, 'day'));
+        // Filter goals for the selected date
+        const filteredGoals = goals.filter(goal => moment(goal.date).isSame(selectedDate, 'day'));
+        // Log filtered items for demonstration
+        console.log('Filtered Tasks:', filteredTasks);
+        console.log('Filtered Appointments:', filteredAppointments);
+        console.log('Filtered Events:', filteredEvents);
+        console.log('Filtered Goals:', filteredGoals);
+    };
 
     // Generate days for the current month
     let currentDays = [];
-    for (let day = 0; day < 35; day++) {
+    for (let day = 0; day < 42; day++) {
         if (day === 0 && weekdayOfFirstDay === 0) {
             firstDayOfMonth.subtract(7, 'days');
         } else if (day === 0) {
@@ -49,11 +74,6 @@ export const MonthlyView = ({ currentMonthMoment }) => {
             week = [];
         }
     });
-
-    // Function to handle day click
-    const handleDayClick = (day) => {
-        setSelectedDay(day.number); // Update the selected day only if it belongs to the current month
-    };
 
     return (
         <tbody>

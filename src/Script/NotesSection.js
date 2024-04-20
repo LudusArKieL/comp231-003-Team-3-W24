@@ -24,7 +24,7 @@ export function NotesSection() {
     };
   
     return (
-      <div>
+      <div className="note-container"> 
         <div>
           <input type="text" value={inputValue} onChange={handleInputChange} placeholder="Enter your note" />
           <button onClick={handleAddNote}>Add Note</button>

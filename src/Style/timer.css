@@ -1,0 +1,59 @@
+/* Timer.css */
+.timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f5f5f5; /* Light background color */
+    padding: 20px;
+    border-radius: 8px;
+  }
+  
+  .header {
+    color: #333; /* Dark text color */
+  }
+  
+  .input-container {
+    margin-bottom: 10px;
+  }
+  
+  .label {
+    margin-right: 10px;
+    color: #333; /* Dark text color */
+  }
+  
+  .input {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc; /* Light border color */
+  }
+  
+  .button-container {
+    margin-bottom: 20px;
+  }
+  
+  .button {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 5px;
+    border: none;
+    background-color: #007bff; /* Primary button color */
+    color: #fff; /* Light text color */
+    cursor: pointer;
+  }
+  
+  .timer-display {
+    text-align: center;
+  }
+  
+  .timer-status {
+    color: #333; /* Dark text color */
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  
+  .timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333; /* Dark text color */
+  }
+  

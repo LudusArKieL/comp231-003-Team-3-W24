@@ -1,13 +1,14 @@
 // Language: JavaScript (React)
 // Framework: React
 // Packages: react-router-domimport { useMatch, useResolvedPath } from "react-router-dom";
-import { useState } from "react";
 import { useMatch, useResolvedPath } from "react-router-dom";
+import axios from 'axios';
+import { useState } from "react";
 import { CustomLink } from '../Script/link';
 import { IoIosMenu } from "react-icons/io";
 import { AiOutlineArrowLeft, AiOutlineArrowRight, AiOutlineFundProjectionScreen, AiOutlineCalendar } from "react-icons/ai";
 import { CgProfile } from "react-icons/cg";
-import { profile } from '../pages/Profile';
+import Profile from "../pages/Profile";
 import '../Style/navStyle.css';
 
 //Function: This component represents the navigation bar of the application. 
@@ -22,18 +23,28 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
         setDropdownOpen(!dropdownOpen);
     };
 
-    const handleLoginClick = () => {
-        document.getElementById('id01').style.display = 'block';
+    const [showProfile, setShowProfile] = useState(false);
+
+    // Function to toggle the profile popup display
+    const toggleProfile = () => {
+        setShowProfile(!showProfile);
+    };
+    // Function to close the profile popup
+    const closeProfile = () => {
+        setShowProfile(false);
     };
 
-    const handleCloseModal = () => {
-        document.getElementById('id01').style.display = 'none';
-    };
+    const apicall = () => {
+        axios.get('http://localhost:5000').then(() => {
+            console.log("test!.")
+        })
+    }
     return (
         <nav className="nav">
             <button className="menu-btn">
                 <IoIosMenu className="" size={34} onClick={toggleDashboard} />
             </button>
+            <button onClick={apicall}> click me </button>
             <div className="site-title">
                 <span><img src="" alt="" />logo</span>
                 <h1><span>Time</span>Master</h1>
@@ -70,10 +81,12 @@ export default function Navbar({ toggleDashboard, currentMonthMoment, incrementM
                         </label>
                     </CustomLink>
                 </div>
-                <CustomLink to="/profile">
+                <button onClick={toggleProfile}>
                     <CgProfile className="profile-icon" size={32} />
-                    Profile
-                </CustomLink>
+                    Login
+                </button>
+                {/* Pass closeProfile function as prop to Profile component */}
+                {showProfile && <Profile onClose={closeProfile} />}
             </ul>
         </nav>
     )

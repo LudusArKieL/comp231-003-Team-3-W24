@@ -8,11 +8,10 @@ import Navbar from './board/NavBar';
 import Home from './pages/Home';
 import Dashboard from './board/dashboard';
 import Rightboard from './board/rightboard';
-import Project from './pages/Project';
+import Project from './pages/Profile'
 import Profile from './pages/Profile';
 import About from './pages/About';
 import moment from 'moment';
-
 
 // Function: This component represents the main application. It manages the state of various UI components and renders them accordingly.
 function App() {
@@ -68,7 +67,6 @@ function App() {
     const decrementMonth = () => {
         setCurrentMonth(moment(currentMonthMoment).subtract(1, 'months'))
     }
-
     return (
         <>
             <Navbar
@@ -90,7 +88,6 @@ function App() {
                                 view={currentView}
                             />
                         } />
-                        <Route path="/about" element={<About />} />
                         <Route path="/project" element={<Project />} />
                         <Route path="/profile" element={<Profile />} />
                     </Routes>
